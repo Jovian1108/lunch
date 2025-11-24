@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>午餐轉盤</title>
+<style>
+body {
+font-family: "Microsoft JhengHei", sans-serif;
+text-align: center;
+background-color: #fff7ed;
+padding: 50px;
+color: #4b2e05;
+}
+h1 {
+color: #b91c1c;
+}
+#result {
+font-size: 36px;
+font-weight: bold;
+margin: 40px 0;
+color: #b91c1c;
+background: #fef3c7;
+}
+button {
+background-color: #b91c1c;
+color: white;
+border: none;
+padding: 10px 20px;
+margin: 5px;
+border-radius: 8px;
+cursor: pointer;
+font-size: 16px;
+}
+button:hover {
+background-color: #e11d48;
+}
+.rolling {
+animation: blink 0.1s linear infinite;
+}
+@keyframes blink {
+0%, 100% { opacity: 0.8; }
+50% { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<h1>🎡 午餐轉盤</h1>
+<p>不知道吃什麼？按下按鈕幫你決定！</p>
+<img src="wheel_icon.png" alt="轉盤圖示" style="width:120px; height:120px;">
+<div id="result">等待抽籤中...</div>
+<div>
+<button id="draw">抽午餐！</button>
+<button id="reset">重設</button>
+</div>
+<hr>
+<script>
+const shops = [
+"麥當勞", "7-11", "包子商行", "玩米食",
+"自助餐", "丼物園", "四海遊龍", "滷味",
+"蒲家廚房", "趙班長飯卷", "涼麵", "拉手"
+];
+let lastPick = null;
+const result = document.getElementById("result");
+const drawBtn = document.getElementById("draw");
+const resetBtn = document.getElementById("reset");
+function pickLunch() {
+drawBtn.disabled = true;
+result.classList.add("rolling");
+let counter = 0;
+const totalSpins = 20 + Math.floor(Math.random() * 10);
+const timer = setInterval(() => {
+const i = Math.floor(Math.random() * shops.length);
+result.innerText = shops[i];
+counter++;
+if (counter >= totalSpins) {
+clearInterval(timer);
+result.classList.remove("rolling");
+const finalIndex = Math.floor(Math.random() * shops.length);
+const chosen = shops[finalIndex];
+result.innerText = "今天吃：" + chosen + "！";
+lastPick = chosen;
+drawBtn.disabled = false;
+}
+}, 100);
+}
+function reset() {
+result.innerText = "等待抽籤中...";
+lastPick = null;
+}
+drawBtn.addEventListener("click", pickLunch);
+resetBtn.addEventListener("click", reset);
+</script>
+</body>
+</html>
